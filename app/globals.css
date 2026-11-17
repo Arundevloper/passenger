@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf6ee;
+  --color-paper: #fffdf9;
+  --color-ink: #2b1a17;
+  --color-muted: #75645b;
+  --color-line: #ecdfcc;
+
+  --color-maroon-50: #fcf1f2;
+  --color-maroon-100: #f6dde0;
+  --color-maroon-200: #ebb9bf;
+  --color-maroon-600: #932437;
+  --color-maroon-700: #7a1b2b;
+  --color-maroon-800: #611523;
+  --color-maroon-900: #420c17;
+
+  --color-gold-50: #fdf8ec;
+  --color-gold-100: #f8ecce;
+  --color-gold-200: #f1dba1;
+  --color-gold-300: #e7c77a;
+  --color-gold-400: #ddb357;
+  --color-gold-500: #c9962b;
+  --color-gold-700: #8a6414;
+
+  --color-marigold: #f29a1f;
+  --color-leaf: #3f7a3a;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-pattern {
+  background-color: var(--color-maroon-800);
+  background-image:
+    radial-gradient(ellipse at 15% -10%, rgb(221 179 87 / 0.32), transparent 55%),
+    radial-gradient(ellipse at 90% 20%, rgb(242 154 31 / 0.18), transparent 45%),
+    radial-gradient(ellipse at 50% 120%, rgb(66 12 23 / 0.9), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ddb357' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M28 6c5 8 5 14 0 22-5-8-5-14 0-22zM28 50c5-8 5-14 0-22-5 8-5 14 0 22zM6 28c8-5 14-5 22 0-8 5-14 5-22 0zM50 28c-8-5-14-5-22 0 8 5 14 5 22 0z'/%3E%3Ccircle cx='28' cy='28' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] text-ink shadow-sm outline-none transition placeholder:text-muted/60 focus:border-maroon-600 focus:ring-4 focus:ring-maroon-100 disabled:bg-ivory disabled:text-muted;
+}
+@utility label {
+  @apply mb-1 block text-xs font-semibold tracking-wide text-muted uppercase;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition select-none focus-visible:ring-4 focus-visible:ring-maroon-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-maroon-700 text-white shadow-sm hover:bg-maroon-800 active:bg-maroon-900;
+}
+@utility btn-gold {
+  @apply btn bg-gold-400 text-maroon-900 shadow-sm hover:bg-gold-300;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-maroon-200 hover:bg-maroon-50;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-paper shadow-[0_1px_2px_rgb(66_12_23/0.04),0_8px_24px_-12px_rgb(66_12_23/0.12)];
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
