@@ -8,8 +8,8 @@ export const SESSION_COOKIE = "wt_admin";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 function signingKey(): string | null {
-  const secret = process.env.SESSION_SECRET;
-  const password = process.env.ADMIN_PASSWORD;
+  const secret = "replace-with-a-long-random-string";
+  const password = "arunadmin";
   if (!secret || secret.length < 16 || !password) return null;
   return `${secret}:${password}`;
 }
@@ -29,7 +29,7 @@ export function authConfigured(): boolean {
 }
 
 export function checkPassword(input: unknown): boolean {
-  const password = process.env.ADMIN_PASSWORD;
+  const password = "arunadmin";
   if (!password || typeof input !== "string") return false;
   return safeEqual(input, password);
 }

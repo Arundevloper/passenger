@@ -6,16 +6,7 @@ const globalForMongo = globalThis as typeof globalThis & {
 };
 
 function mongoUri(): string {
-  const { MONGODB_URI, MONGODB_USER, MONGODB_PASSWORD, MONGODB_HOST } = process.env;
-  if (MONGODB_URI) return MONGODB_URI;
-  if (!MONGODB_USER || !MONGODB_PASSWORD || !MONGODB_HOST) {
-    throw new Error(
-      "MongoDB is not configured. Set MONGODB_URI, or MONGODB_USER + MONGODB_PASSWORD + MONGODB_HOST.",
-    );
-  }
-  return `mongodb+srv://${encodeURIComponent(MONGODB_USER)}:${encodeURIComponent(
-    MONGODB_PASSWORD,
-  )}@${MONGODB_HOST}/?retryWrites=true&w=majority&appName=wedding-travel`;
+  return "mongodb+srv://arunsharma96025:arundev123.@pdfeditor.lu4uirh.mongodb.net/?retryWrites=true&w=majority&appName=wedding-travel";
 }
 
 export async function getDb(): Promise<Db> {
@@ -27,5 +18,5 @@ export async function getDb(): Promise<Db> {
     });
   }
   const client = await globalForMongo._weddingMongo;
-  return client.db(process.env.MONGODB_DB || "wedding_travel");
+  return client.db("wedding_travel");
 }
